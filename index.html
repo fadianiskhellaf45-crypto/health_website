@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="صحتي بين يديا - موقع ويب تفاعلي للرعاية الصحية مستوحى من العرض التقديمي." />
+  <title>صحتي بين يديا | Professional Health Web App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-orbs" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" data-route="splash" aria-label="العودة للرئيسية">
+      <img src="assets/logo.png" alt="شعار صحتي بين يديا" />
+      <span>صحتي بين يديا</span>
+    </a>
+    <button class="mobile-menu-btn" type="button" data-action="toggleNav" aria-label="فتح القائمة">☰</button>
+    <nav class="site-nav" id="mainNav" aria-label="التنقل الرئيسي">
+      <button data-route="home">الخدمات</button>
+      <button data-route="medicine">دوائي</button>
+      <button data-route="profile">حسابي</button>
+      <button data-route="login">دخول</button>
+      <button class="theme-toggle" data-action="theme" aria-label="تبديل الوضع">☾</button>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro-panel" aria-labelledby="intro-title">
+      <p class="eyebrow">منصة رعاية صحية ذكية</p>
+      <h1 id="intro-title">صحتك هدفنا، راحتك أولويتنا</h1>
+      <p>
+        نسخة ويب احترافية وتفاعلية مستوحاة من عرض "صحتي بين يديا"، تجمع الملف الصحي،
+        زيارة الطبيب، دخول المستشفى، الفحوصات، اللقاحات، صحة المرأة وطلب الدواء في واجهة واحدة.
+      </p>
+      <div class="intro-actions">
+        <button class="primary-action" data-route="signup">ابدأ الآن</button>
+        <button class="ghost-action" data-route="home">استكشف الخدمات</button>
+      </div>
+      <div class="stats-row" aria-label="مؤشرات تجريبية">
+        <article><strong data-count="6">0</strong><span>خدمات رئيسية</span></article>
+        <article><strong data-count="24">0</strong><span>متابعة طوال اليوم</span></article>
+        <article><strong data-count="3">0</strong><span>خطوات لطلب الدواء</span></article>
+      </div>
+      <div class="feature-list">
+        <article>
+          <b>ملف صحي موحّد</b>
+          <span>حفظ بياناتك الطبية محلياً داخل المتصفح أثناء التجربة.</span>
+        </article>
+        <article>
+          <b>تجربة تفاعلية</b>
+          <span>بحث ذكي عن الدواء، رفع وصفة، حفظ بيانات وتتبع الطلب.</span>
+        </article>
+        <article>
+          <b>تصميم احترافي</b>
+          <span>حركات سلسة، أزرار واضحة، واجهة هاتفية قريبة من التطبيق الأصلي.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="phone-frame" aria-label="واجهة التطبيق">
+      <div class="phone-notch" aria-hidden="true"></div>
+      <div class="phone-status"><span></span><span></span><span></span></div>
+      <div class="phone-screen">
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="modal-backdrop" id="modalBackdrop" hidden>
+          <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" data-action="closeModal" aria-label="إغلاق">×</button>
+            <h3 id="modalTitle">معلومات</h3>
+            <p id="modalText"></p>
+            <button class="wide-pill" data-action="closeModal">حسناً</button>
+          </div>
+        </div>
+
+        <section class="app-screen active splash-screen" id="splash" data-title="البداية">
+          <div class="splash-bg-symbols" aria-hidden="true"><span>+</span><span>✦</span><span>●</span></div>
+          <img class="splash-logo floaty" src="assets/logo.png" alt="شعار صحتي بين يديا" />
+          <h2>صحتي بين يديا</h2>
+          <p>شريكك الموثوق للرعاية الصحية</p>
+          <div class="splash-actions">
+            <button class="wide-pill" data-route="signup">Create New Account</button>
+            <button class="wide-pill light" data-route="login">Login</button>
+          </div>
+          <small>صحتك هدفنا راحتك أولويتنا</small>
+        </section>
+
+        <section class="app-screen auth-screen" id="signup" data-title="إنشاء حساب">
+          <div class="top-dots"><span>•••</span><span>•••</span></div>
+          <img class="auth-logo floaty" src="assets/logo.png" alt="صحتي بين يديا" />
+          <h2>Create New<br />Account</h2>
+          <form class="form" data-form="signup" novalidate>
+            <label class="visually-hidden" for="signup-name">الاسم الكامل</label>
+            <input id="signup-name" name="name" type="text" placeholder="Full Name" autocomplete="name" required />
+            <label class="visually-hidden" for="signup-email">Email</label>
+            <input id="signup-email" name="email" type="email" placeholder="Email" autocomplete="email" required />
+            <label class="visually-hidden" for="signup-password">Password</label>
+            <input id="signup-password" name="password" type="password" placeholder="Password" autocomplete="new-password" required minlength="4" />
+            <button type="submit" class="wide-pill light">Sign Up</button>
+          </form>
+          <p class="tagline">صحتك هدفنا راحتك اولويتنا</p>
+        </section>
+
+        <section class="app-screen auth-screen" id="login" data-title="دخول">
+          <div class="top-dots"><span>•••</span><span>•••</span></div>
+          <img class="auth-logo floaty" src="assets/logo.png" alt="صحتي بين يديا" />
+          <h2>Login</h2>
+          <p class="subline">Sign in to continue</p>
+          <form class="form" data-form="login" novalidate>
+            <label class="visually-hidden" for="login-name">Name</label>
+            <input id="login-name" name="name" type="text" placeholder="Name" autocomplete="username" required />
+            <label class="visually-hidden" for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" placeholder="Password" autocomplete="current-password" required minlength="4" />
+            <button type="submit" class="wide-pill">Log In</button>
+          </form>
+          <button class="link-button" type="button" data-action="forgot">Forgot Password</button>
+          <p class="tagline">صحتك هدفنا راحتك اولويتنا</p>
+        </section>
+
+        <section class="app-screen" id="home" data-title="الخدمات">
+          <div class="app-toolbar">
+            <button class="avatar-button" data-route="profile" aria-label="حسابي"><img src="assets/avatar.png" alt="" /></button>
+            <div class="toolbar-actions">
+              <button class="lang-chip" data-action="lang">🌐 ENGLISH</button>
+              <button class="icon-btn" data-action="settings" aria-label="الإعدادات">⚙</button>
+              <button class="icon-btn pulse-dot" data-action="notify" aria-label="الإشعارات">🔔</button>
+              <button class="dots" data-action="openMenu" aria-label="المزيد">•••</button>
+            </div>
+          </div>
+          <div class="welcome-card">
+            <div>
+              <span>مرحباً بك</span>
+              <strong id="welcomeName">زائر</strong>
+            </div>
+            <small id="todayLabel"></small>
+          </div>
+          <h2 class="account-title">حسابي</h2>
+          <img class="center-logo floaty" src="assets/logo.png" alt="صحتي بين يديا" />
+          <div class="service-grid">
+            <button class="service-card reveal" data-route="exploration"><img src="assets/scan.png" alt="" /><span>وسائل الاستكشاف</span><small>Moyenne d'exploration</small></button>
+            <button class="service-card reveal" data-route="hospital"><img src="assets/hospital.png" alt="" /><span>دخول المستشفى</span><small>hospitalization</small></button>
+            <button class="service-card light-card reveal" data-route="doctor"><img src="assets/doctor.png" alt="" /><span>زيارة الطبيب</span><small>Visit the doctor</small></button>
+            <button class="service-card light-card reveal" data-route="medicine"><img src="assets/medicine.png" alt="" /><span>دوائي</span><small>medicinal</small></button>
+            <button class="service-card reveal" data-route="vaccines"><img src="assets/vaccine.png" alt="" /><span>اللقاحات</span><small>Vaccines</small></button>
+            <button class="service-card reveal" data-route="women"><img src="assets/woman.png" alt="" /><span>صحة المرأة</span><small>Women's Health</small></button>
+          </div>
+          <p class="footer-tag">تطبيقنا بين يديك وصحتك عليك</p>
+        </section>
+
+        <section class="app-screen" id="profile" data-title="حسابي">
+          <AppHeader title="حسابي"></AppHeader>
+          <div class="screen-header center">
+            <img class="screen-icon avatar-big" src="assets/avatar.png" alt="" />
+            <h2>حسابي</h2>
+          </div>
+          <form class="pill-list" id="profileForm">
+            <label>الاسم: <input name="fullName" value="[الاسم الكامل]" /></label>
+            <label>تاريخ الميلاد: <input name="birth" type="date" /></label>
+            <label>الجنس: <select name="gender"><option>ذكر</option><option>أنثى</option></select></label>
+            <label>رقم الهاتف: <input name="phone" value="[رقم الهاتف]" /></label>
+            <label>البريد الإلكتروني: <input name="email" type="email" value="[البريد الإلكتروني]" /></label>
+            <label>زمرة الدم: <select name="blood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+            <button class="wide-pill" type="submit">حفظ المعلومات</button>
+          </form>
+        </section>
+
+        <section class="app-screen" id="hospital" data-title="hospitalization">
+          <AppHeader title="hospitalization"></AppHeader>
+          <div class="screen-header center">
+            <img class="screen-icon" src="assets/hospital.png" alt="" />
+            <h2>hospitalization</h2>
+          </div>
+          <form class="pill-list compact auto-save-form" data-save-key="hospital">
+            <label>اسم المستشفى: <input name="hospitalName" /></label>
+            <label>سبب المكوث: <input name="reason" /></label>
+            <label>يوم المكوث: <input name="entryDate" type="date" /></label>
+            <label>القسم: <input name="department" /></label>
+            <label>ختم الطبيب: <input name="doctorStamp" /></label>
+            <label>الطاقم الطبي: <input name="team" /></label>
+            <label>المراقبة اليومية: <input name="dailyWatch" /></label>
+            <label>حالة العملية: <input name="operationStatus" /></label>
+            <label>نوع العملية: <input name="operationType" /></label>
+            <label>سبب العملية: <input name="operationReason" /></label>
+            <label>نوع التخدير: <input name="anesthesia" /></label>
+            <label>نتائج العملية: <input name="operationResults" /></label>
+            <label>يوم الخروج: <input name="exitDate" type="date" /></label>
+            <button class="wide-pill" type="submit">حفظ ملف المستشفى</button>
+          </form>
+        </section>
+
+        <section class="app-screen" id="exploration" data-title="Moyenne d'exploration">
+          <AppHeader title="Moyenne d'exploration"></AppHeader>
+          <div class="screen-header center">
+            <img class="screen-icon" src="assets/scan.png" alt="" />
+            <h2>Moyenne d'exploration</h2>
+          </div>
+          <div class="upload-list">
+            <button data-upload="أشعة السينية">أشعة السينية <span>📷</span></button>
+            <button data-upload="إيكو غرافي">إيكو غرافي <span>📷</span></button>
+            <button data-upload="IRM">IRM <span>📷</span></button>
+            <button data-upload="تحاليل الدم">تحاليل الدم <span>📷</span></button>
+            <button data-upload="تحاليل أخرى">تحاليل أخرى <span>📷</span></button>
+          </div>
+          <input class="hidden-file" id="globalFileInput" type="file" accept="image/*,.pdf" />
+          <div class="file-preview" id="filePreview" hidden></div>
+        </section>
+
+        <section class="app-screen" id="doctor" data-title="Visit the doctor">
+          <AppHeader title="Visit the doctor"></AppHeader>
+          <div class="screen-header center">
+            <img class="screen-icon" src="assets/doctor.png" alt="" />
+            <h2>Visit the doctor</h2>
+          </div>
+          <form class="pill-list auto-save-form" data-save-key="doctor">
+            <label>اسم الطبيب: <input name="doctorName" /></label>
+            <label>المكان: <input name="place" /></label>
+            <label>موعد الزيارة: <input name="visitDate" type="datetime-local" /></label>
+            <label class="large-field">ملخص الفحص: <textarea name="summary"></textarea></label>
+            <button class="wide-pill" type="submit">حفظ الزيارة</button>
+            <button class="wide-pill light" type="button" data-route="prescriptions">وصفة طبية</button>
+            <button class="wide-pill" type="button" data-route="exploration">تحاليل</button>
+          </form>
+          <img class="rx-preview" src="assets/rx.png" alt="وصفة طبية" />
+        </section>
+
+        <section class="app-screen women-screen" id="women" data-title="Women's Health">
+          <AppHeader title="Women's Health"></AppHeader>
+          <div class="screen-header center white-title">
+            <img class="screen-icon" src="assets/woman.png" alt="" />
+            <h2>Women's Health</h2>
+          </div>
+          <div class="pregnancy-card">
+            <div>
+              <small>المرحلة الأولى<br />الأسبوع السادس</small>
+              <strong>33 أسبوع متبقي</strong>
+              <span>التاريخ المتوقع للإنجاب<br />21/07/2025</span>
+            </div>
+            <img src="assets/pregnancy.png" alt="متابعة الحمل" />
+          </div>
+          <button class="wide-pill big-text" data-action="womenList">قائمتي</button>
+          <button class="wide-pill light big-text" data-action="womenDiary">مذكرتي</button>
+          <button class="wide-pill big-text" data-route="doctor">طبيبي</button>
+        </section>
+
+        <section class="app-screen" id="vaccines" data-title="Vaccines">
+          <AppHeader title="Vaccines"></AppHeader>
+          <div class="screen-header center">
+            <img class="screen-icon" src="assets/vaccine.png" alt="" />
+            <h2>Vaccines</h2>
+          </div>
+          <form class="pill-list" id="vaccineForm">
+            <label>يوم التلقيح: <input name="date" type="date" required /></label>
+            <label>الساعة: <input name="time" type="time" required /></label>
+            <label>المكان: <input name="place" required /></label>
+            <label>معاودة الفحص: <input name="follow" /></label>
+            <label>نوع التلقيح: <input name="type" required /></label>
+            <label>جرعة التلقيح: <input name="dose" /></label>
+            <button class="wide-pill" type="submit">إضافة موعد التلقيح</button>
+          </form>
+          <div class="mini-list" id="vaccineList"></div>
+        </section>
+
+        <section class="app-screen" id="medicine" data-title="medicinal">
+          <AppHeader title="medicinal"></AppHeader>
+          <div class="screen-header center">
+            <img class="screen-icon" src="assets/medicine.png" alt="" />
+            <h2>medicinal</h2>
+          </div>
+          <div class="menu-list">
+            <button data-route="order">طلب دوائك <span>→</span></button>
+            <button data-route="payment">الدفع الإلكتروني <span>→</span></button>
+            <button data-route="prescriptions">الوصفات الطبية <span>→</span></button>
+            <button data-route="myMedicine">دوائي <span>→</span></button>
+            <button data-route="tracking">تتبع الطلب <span>→</span></button>
+          </div>
+          <p class="footer-tag">دوائك على بعد لمسة</p>
+        </section>
+
+        <section class="app-screen" id="order" data-title="طلب دوائك">
+          <AppHeader title="طلب دوائك"></AppHeader>
+          <h2 class="simple-title">طلب دوائك</h2>
+          <div class="search-box"><span>🔍</span><input id="medicineSearch" placeholder="Search for medicine" autocomplete="off" /></div>
+          <div class="medicine-suggestions" id="medicineSuggestions"></div>
+          <form class="pill-list" id="orderForm">
+            <label>اسم الدواء: <input id="medicineName" name="medicine" value="[اسم الدواء المطلوب]" required /></label>
+            <label>الكمية: <input name="quantity" type="number" value="1" min="1" max="10" /></label>
+            <label>تاريخ الطلب: <input name="orderDate" type="date" /></label>
+            <label class="small-note">مكان استلام الدواء: <textarea name="pickup">تحديد الصيدلية أو موقع الفرع الذي سيقوم بتسليم الدواء.</textarea></label>
+            <button class="wide-pill" type="submit">تأكيد الطلب</button>
+          </form>
+          <p class="footer-tag">دوائك على بعد لمسة</p>
+        </section>
+
+        <section class="app-screen" id="prescriptions" data-title="الوصفات الطبية">
+          <AppHeader title="الوصفات الطبية"></AppHeader>
+          <h2 class="simple-title">الوصفات الطبية</h2>
+          <div class="info-card">
+            <strong>صورة الوصفة الطبية (اختياري)</strong>
+            <p>إمكانية رفع صورة أو مستند للوصفة الطبية أو تحديد مركز صحي قريب مع خريطة توضيحية اختيارية.</p>
+            <button class="wide-pill" data-upload="الوصفة الطبية">رفع وصفة طبية</button>
+          </div>
+          <img class="rx-big" src="assets/rx.png" alt="نموذج وصفة طبية" />
+        </section>
+
+        <section class="app-screen" id="tracking" data-title="تتبع الطلب">
+          <AppHeader title="تتبع الطلب"></AppHeader>
+          <h2 class="simple-title">تتبع الطلب</h2>
+          <div class="timeline-card">
+            <label>رقم الطلب: <input id="trackOrderId" value="HBH-0001" /></label>
+            <label>تاريخ التسليم المتوقع: <input id="deliveryDate" value="[تاريخ التسليم المتوقع]" /></label>
+            <label>موقع التسليم: <input id="deliveryPlace" value="[تحديد عنوان التوصيل أو اختيار العنوان المحفوظ]" /></label>
+            <label>حالة الطلب: <select id="orderStatus"><option>جاري المعالجة</option><option>قيد التحضير</option><option>قيد التوصيل</option><option>مكتمل</option></select></label>
+          </div>
+          <div class="progress-steps" id="progressSteps"><span>تم الطلب</span><span>قيد التحضير</span><span>التوصيل</span></div>
+        </section>
+
+        <section class="app-screen" id="myMedicine" data-title="دوائي">
+          <AppHeader title="دوائي"></AppHeader>
+          <h2 class="simple-title">دوائي</h2>
+          <div class="info-card">
+            <strong>دوائي</strong>
+            <p>تحديد مكان توفر الدواء سواء في صيدلية قريبة أو مركز صحي قريب أو من عميل مع خريطة توضيحية اختيارية.</p>
+          </div>
+          <img class="map-img" src="assets/map.png" alt="خريطة توفر الدواء" />
+          <div class="mini-list" id="ordersList"></div>
+          <p class="footer-tag">دوائك على بعد لمسة</p>
+        </section>
+
+        <section class="app-screen" id="payment" data-title="الدفع الإلكتروني">
+          <AppHeader title="الدفع الإلكتروني"></AppHeader>
+          <h2 class="simple-title">الدفع الالكتروني</h2>
+          <div class="payment-cards">
+            <article><strong>طرق الدفع المتاحة</strong><p>بطاقات ائتمانية، بطاقات خصم مباشر، محافظ إلكترونية، طرق أخرى.</p></article>
+            <article><strong>معايير الأمان</strong><p>نظام تشفير SSL، التحقق بخطوتين، وغيرها من تدابير الأمان.</p></article>
+            <article><strong>ملخص الدفع</strong><p>عرض تفاصيل المبلغ المطلوب، الرسوم الإضافية، وخصومات الكوبونات.</p></article>
+            <button class="wide-pill" data-action="pay">تأكيد الدفع بعد التحقق من البيانات</button>
+            <article><strong>تأكيد الدفع</strong><p>عرض رسالة نجاح أو فشل عملية الدفع مع إمكانية إعادة المحاولة.</p></article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <template id="app-header-template">
+    <div class="mini-header">
+      <button class="back-btn" data-back aria-label="رجوع">‹</button>
+      <img src="assets/logo.png" alt="" />
+      <span data-title></span>
+      <button class="dots" data-action="openMenu" aria-label="المزيد">•••</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
